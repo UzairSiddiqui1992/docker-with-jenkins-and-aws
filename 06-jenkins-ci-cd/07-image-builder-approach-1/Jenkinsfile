@@ -1,0 +1,30 @@
+pipeline{
+agent any
+stages{
+    stage('Build JAR'){
+        steps{
+            bat "mvn clean package -DskipTests"
+        }
+    }
+    stage('Build Docker Image'){
+        steps{
+            bat "docker build -t=uzairsiddiqui38/selenium ."
+        }
+    }
+    stage('Pushing Image to Docker Hub'){
+    environment{
+            DOCKER_HUB = credentials('docker_hub_credentials')
+    }
+        steps{
+            //There might be a warning with the below line.
+            bat 'docker login -u %DOCKER_HUB_USR% -p %DOCKER_HUB_PSW%'
+            bat "docker push uzairsiddiqui38/selenium"
+        }
+    }
+}
+   post{
+     always{
+        bat "docker logout"
+        }
+        }
+    }

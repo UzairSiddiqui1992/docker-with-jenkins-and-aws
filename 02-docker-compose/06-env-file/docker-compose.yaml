@@ -1,0 +1,6 @@
+services:
+  envFileDemo:
+    image: vinsdocker/sel-app:${VERSION:-v1}
+    container_name: envFileContainer
+    ports:
+      - 80:80

@@ -1,0 +1,6 @@
+services:
+  multipleEnvFileDemo:
+    image: vinsdocker/sel-app:${VERSION:-v1}
+    container_name: multipleEnvFileContainer
+    ports:
+      - ${port:-80}:80

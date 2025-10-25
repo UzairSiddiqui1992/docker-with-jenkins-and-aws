@@ -1,0 +1,8 @@
+services:
+  square-finder:
+    image: uzairsiddiqui38/squarefinder:release-openjdk21
+    container_name: square-finder-container
+    environment:
+      #- NUM=20
+     # - NUM=${NUM}
+     - NUM= ${NUM:-13}

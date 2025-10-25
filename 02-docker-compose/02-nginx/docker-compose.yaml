@@ -1,0 +1,6 @@
+services:
+  nginxService:
+    image: nginx:latest
+    container_name: nginx-container
+    ports:
+      - 8090:80

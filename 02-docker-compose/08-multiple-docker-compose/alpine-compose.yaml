@@ -1,0 +1,5 @@
+services:
+  alpine-service:
+    image: alpine:latest
+    container_name: alpine-container
+    entrypoint: "ping nginx-service"

@@ -1,0 +1,46 @@
+pipeline{
+
+    agent{
+        label 'windows && docker'
+    }
+
+    stages{
+
+        stage('Maven Clean & Build'){
+            steps{
+                echo 'doing mvn clean'
+                echo 'doing mvn package'
+            }
+        }
+
+        stage('Build and Push Docker Image'){
+            steps{
+                echo 'building docker image'
+                echo 'pushing docker image'
+            }
+        }
+
+        stage('Executing Tests'){
+            steps{
+            echo 'running unit tests'
+            echo 'executing test cases'
+        }
+        }
+
+    }
+    post{
+        always{
+            echo 'Creating artifacts'
+        }
+        success{
+            echo 'Notifying success'
+        }
+        failure{
+            echo 'Notifying failure'
+        }
+        aborted{
+            echo 'Notifying aborted'
+        }
+    }
+
+}

@@ -1,0 +1,14 @@
+services:
+  nginxService:
+    image: nginx:latest
+    container_name: nginx-container
+
+  alpineService:
+    image: alpine:latest
+    container_name: alpine-container
+    depends_on:
+      - nginxService
+    working_dir: /usr/src/results
+    entrypoint: "wget nginxService"
+    volumes:
+      - ./results:/usr/src/results

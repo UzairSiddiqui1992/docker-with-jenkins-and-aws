@@ -1,0 +1,6 @@
+services:
+  square:
+    image: uzairsiddiqui38/squarefinder:release-openjdk21
+    container_name: square-finder
+    environment:
+      - NUM=15

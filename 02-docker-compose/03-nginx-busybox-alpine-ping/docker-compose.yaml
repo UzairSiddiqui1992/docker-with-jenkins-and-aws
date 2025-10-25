@@ -1,0 +1,19 @@
+services:
+  nginxService:
+    image: nginx:latest
+    container_name: nginx-container
+    ports:
+      - 8090:80
+
+  busyboxService:
+    image: busybox:latest
+    container_name: busybox-container
+    command: sh -c "while true; do sleep 3600; done";
+
+  alpineService:
+    image: alpine:latest
+    container_name: alpine-container
+    entrypoint: [ "sh", "-c", "ping nginx-container && ping busybox-container" ]
+    depends_on:
+      - nginxService
+      - busyboxService
